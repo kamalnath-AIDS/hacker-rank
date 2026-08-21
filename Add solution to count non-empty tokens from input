@@ -1,0 +1,27 @@
+import java.util.Scanner;
+
+public class Solution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s = sc.nextLine();
+        sc.close();
+
+        // Split on one or more non-letter characters
+        String[] tokens = s.split("[^A-Za-z]+");
+
+        // Handle the case where the string might be empty or contain no letters
+        int count = 0;
+        for (String token : tokens) {
+            if (!token.isEmpty()) {
+                count++;
+            }
+        }
+
+        System.out.println(count);
+        for (String token : tokens) {
+            if (!token.isEmpty()) {
+                System.out.println(token);
+            }
+        }
+    }
+}
